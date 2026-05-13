@@ -255,8 +255,12 @@ const seedDatabase = async () => {
 
     console.log('👤 Created users');
 
-    // Insert products
-    await Product.insertMany(products);
+    // Insert products with generated slugs
+    const productsWithSlugs = products.map(p => ({
+      ...p,
+      slug: p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+    }));
+    await Product.insertMany(productsWithSlugs);
     console.log(`📦 Inserted ${products.length} products`);
 
     console.log('\n🎉 Database seeded successfully!');
